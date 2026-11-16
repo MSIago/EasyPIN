@@ -1,0 +1,43 @@
+# Ambientes virtuais (Virtual environments)
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Byte-compiled / otimizações do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Arquivos de IDEs e Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Distribuição / Empacotamento
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testes e Cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs e arquivos de sistema
+*.log
+.DS_Store
+Thumbs.db
+
+#Documentos de referência e arquivos
+docs/
+Artigo/
+Aulas/
