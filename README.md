@@ -1,4 +1,4 @@
-# PinDSL — Compilador de DSL de Pinagem de Microcontroladores
+# EasyPIN — Compilador de DSL de Pinagem de Microcontroladores
 
 Trabalho prático final da disciplina **Teoria da Computação e Compiladores**.  
 Implementa um compilador completo para uma DSL de configuração de pinos de microcontroladores, cobrindo as fases de **análise léxica**, **sintática**, **semântica** e **geração de bytecode + máquina virtual**.
@@ -25,7 +25,7 @@ Implementa um compilador completo para uma DSL de configuração de pinos de mic
 
 ## Visão Geral
 
-A **PinDSL** é uma linguagem de domínio específico para descrição da pinagem de microcontroladores. Em vez de configurar pinos manualmente em C/C++ (onde erros de número de pino ou modo inválido só aparecem em tempo de execução), a DSL valida estaticamente:
+A **EasyPIN** é uma linguagem de domínio específico para descrição da pinagem de microcontroladores. Em vez de configurar pinos manualmente em C/C++ (onde erros de número de pino ou modo inválido só aparecem em tempo de execução), a DSL valida estaticamente:
 
 - Nomes e números de pinos duplicados
 - Pinos fora do intervalo físico da placa
@@ -45,8 +45,8 @@ A **PinDSL** é uma linguagem de domínio específico para descrição da pinage
 
 ```bash
 # Clone o repositório
-git clone <url-do-repositorio>
-cd CompComp
+git clone https://github.com/MSIago/EasyPIN.git
+cd EasyPIN
 
 # Crie e ative o ambiente virtual
 python3 -m venv .venv
@@ -62,13 +62,13 @@ pip install ply
 ## Uso
 
 ```bash
-python main.py <arquivo.dsl>
+python main.py <arquivo.dsl> <arquivo_gerado.ino>
 ```
 
 **Exemplo:**
 
 ```bash
-python main.py entrada_1.dsl
+python main.py entrada.dsl pinagem.ino
 ```
 
 O compilador executa o pipeline completo e imprime:
@@ -183,7 +183,7 @@ As restrições de cada placa são definidas em uma **tabela de dados** (`RESTRI
 
 ## Saída do Compilador
 
-Executando `python main.py entrada_1.dsl`:
+Executando `python main.py entrada.dsl`:
 
 ```
 === AST ===
@@ -249,16 +249,24 @@ Erro sintático: token inesperado 'ANALOGICO' (tipo ID) na linha 2, coluna 15
 ## Estrutura do Projeto
 
 ```
-CompComp/
-├── main.py          # Compilador completo (léxico, sintático, semântico, VM)
-├── entrada_1.dsl    # Exemplo de entrada válida
-├── docs/
-│   ├── PROMPT.md    # Especificação do projeto
-│   └── Roteiro.pdf  # Roteiro da disciplina
-└── Aulas/
-    ├── 01_Analisador_Sintatico_YACC.ipynb
-    ├── 02_Analisador_Semantico_Tabela_Simbolos.ipynb
-    ├── 03_Maquina_Virtual_Bytecode_RPN.ipynb
-    └── aula_pratica.ipynb
+EasyPIN/
+├── main.py              # Interface de linha de comando (argparse)
+├── requirements.txt     # Dependências (ply==3.11)
+├── .gitignore
+├── README.md
+├── easypin/             # Pacote do compilador
+│   ├── __init__.py      # Exporta compile_file, compile_source e CompilationResult
+│   ├── compiler.py      # Orquestra as etapas e reúne o resultado da compilação
+│   ├── lexer.py         # Análise léxica (PLY Lex)
+│   ├── parser.py        # Análise sintática (PLY Yacc) e construção da AST
+│   ├── semantic.py      # Análise semântica, tabela de símbolos e conflitos de hardware
+│   ├── boards.py        # Restrições por placa (ESP32, ARDUINO_UNO) e palavras reservadas do C++
+│   ├── bytecode.py      # Geração do bytecode (representação intermediária)
+│   ├── vm.py            # Máquina virtual: executa o bytecode com rastreio
+│   └── codegen.py       # Geração do sketch Arduino C++ (.ino)
+└── examples/            # Programas de exemplo em DSL
+    ├── exemplo.dsl           # Exemplo mínimo (ESP32)
+    ├── exemplo_completo.dsl  # ESP32 com pin, pwm, i2c e uart
+    └── exemplo_uno.dsl       # Arduino Uno
 ```
 
